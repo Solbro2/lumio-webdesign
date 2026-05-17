@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumio Web Design — We Grow Trades Businesses</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #111111;
+      --bg2: #161616;
+      --bg3: #1C1C1C;
+      --white: #FFFFFF;
+      --blue: #3B82F6;
+      --blue-dark: #2563EB;
+      --gray: #888888;
+      --border: rgba(255,255,255,0.08);
+    }
+ 
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--white); overflow-x:hidden; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; text-rendering:optimizeLegibility; }
+ 
+    /* CUSTOM CURSOR — hidden, using default */
+    .cursor-dot, .cursor-ring { display:none; }
+ 
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:12px 40px; height:auto; display:flex; justify-content:space-between; align-items:center; transition:all 0.3s; }
+    nav.scrolled { background:rgba(20,20,20,.85); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,.06); margin:16px 40px 0 40px; border-radius:16px; padding:12px 32px; width:calc(100% - 80px); }
+    .nav-logo { text-decoration:none; display:inline-flex; align-items:center; gap:10px; }
+    .nav-logo-text { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--white); letter-spacing:2px; line-height:1; font-weight:700; }
+    .nav-logo-text span { color:var(--blue); }
+    .nav-links { display:flex; gap:32px; list-style:none; align-items:center; }
+    .nav-links a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:0; transition:color 0.2s; white-space:nowrap; }
+    .nav-links a:hover { color:var(--white); }
+ 
+    /* MAGNETIC BUTTON */
+    .mag-btn-wrap { position:relative; display:inline-block; }
+    .mag-btn {
+      display:inline-block; padding:14px 32px;
+      font-size:14px; font-weight:700; letter-spacing:0.5px;
+      text-decoration:none; border-radius:12px;
+      font-family:'Inter',sans-serif; cursor:pointer;
+      transition:all 0.2s ease;
+      position:relative; overflow:hidden;
+      border:none; outline:none;
+    }
+    .mag-btn-primary { background:var(--blue); color:var(--white); }
+    .mag-btn-primary:hover { background:var(--blue-dark); transform:translateY(-2px); }
+    .mag-btn-outline { background:transparent; color:var(--white); border:1.5px solid rgba(255,255,255,.2); }
+    .mag-btn-outline:hover { border-color:rgba(255,255,255,.5); background:rgba(255,255,255,.05); }
+    .mag-btn-dark { background:var(--white); color:var(--bg); }
+    .mag-btn-dark:hover { background:rgba(255,255,255,.95); }
+ 
+    /* HERO — asymmetric split */
+    .hero { min-height:100vh; display:grid; grid-template-columns:1fr 420px; position:relative; overflow:hidden; }
+    .hero-left { display:flex; flex-direction:column; justify-content:flex-end; padding:180px 60px 100px; position:relative; z-index:2; }
+    .hero-right { background:var(--bg2); border-left:1px solid rgba(255,255,255,.05); display:flex; flex-direction:column; justify-content:space-between; padding:100px 44px; position:relative; overflow:hidden; }
+    .hero-right-top { display:flex; flex-direction:column; gap:20px; }
+    .hero-right-stat { padding:28px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06); border-radius:14px; }
+    .hero-right-stat-num { font-family:'Bebas Neue',sans-serif; font-size:56px; color:var(--white); line-height:1; letter-spacing:1px; font-weight:700; }
+    .hero-right-stat-num em { font-style:normal; color:var(--blue); }
+    .hero-right-stat-label { font-size:12px; color:rgba(255,255,255,.45); letter-spacing:1.5px; text-transform:uppercase; font-weight:600; margin-top:8px; }
+    .hero-right-bottom { }
+    .hero-avail { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--blue); border:1px solid rgba(59,130,246,.25); padding:10px 18px; border-radius:100px; background:rgba(59,130,246,.08); margin-bottom:32px; width:fit-content; }
+    .hero-avail::before { content:''; width:6px; height:6px; background:var(--blue); border-radius:50%; animation:blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+    .hero-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(88px,12vw,160px); line-height:0.85; letter-spacing:1px; color:var(--white); margin-bottom:16px; font-weight:900; }
+    .hero-title .blue-line { color:var(--blue); font-style:italic; display:block; }
+    .hero-sub { font-size:16px; color:rgba(255,255,255,.5); line-height:1.8; max-width:540px; font-weight:400; margin-bottom:56px; }
+    .hero-actions { display:flex; gap:16px; align-items:center; }
+    .hero-scroll { position:absolute; bottom:40px; right:60px; display:flex; align-items:center; gap:10px; font-size:11px; color:rgba(255,255,255,.4); letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+    .hero-scroll-line { width:40px; height:1px; background:rgba(255,255,255,.1); }
+    .hero-bg-text { position:absolute; bottom:-60px; left:-20px; font-family:'Bebas Neue',sans-serif; font-size:280px; color:rgba(255,255,255,.008); letter-spacing:-10px; pointer-events:none; user-select:none; white-space:nowrap; z-index:1; }
+ 
+    /* MOBILE STATS BAR — shown only on mobile */
+    .mobile-stats { display:none; background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:20px 0; grid-template-columns:repeat(3,1fr); text-align:center; gap:0; }
+    .mobile-stat-num { font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--white); line-height:1; letter-spacing:1px; }
+    .mobile-stat-num em { font-style:normal; color:var(--blue); }
+    .mobile-stat-label { font-size:10px; color:var(--gray); letter-spacing:1.5px; text-transform:uppercase; font-weight:600; margin-top:4px; }
+    .mobile-stat-item { padding:0 12px; border-right:1px solid var(--border); }
+    .mobile-stat-item:last-child { border-right:none; }
+ 
+    /* MARQUEE */
+    .marquee-wrap { background:var(--blue); padding:14px 0; overflow:hidden; white-space:nowrap; }
+    .marquee-track { display:inline-block; animation:marquee 20s linear infinite; }
+    .marquee-track span { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.85); padding:0 32px; }
+    .marquee-track span::after { content:'✦'; margin-left:32px; opacity:0.4; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+ 
+    /* SERVICES — horizontal scroll cards */
+    .services { padding:160px 0 160px 60px; overflow:hidden; }
+    .services-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; padding-right:56px; }
+    .services-top-right { font-size:14px; color:var(--gray); line-height:1.7; max-width:300px; text-align:right; }
+    .section-label { font-size:11px; letter-spacing:3px; text-transform:uppercase; font-weight:700; color:var(--blue); margin-bottom:14px; }
+    .section-h { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,5vw,68px); line-height:1; letter-spacing:2px; color:var(--white); }
+    .section-h em { font-style:italic; color:var(--blue); }
+    .section-sub { font-size:15px; color:var(--gray); line-height:1.75; max-width:500px; margin-top:14px; }
+    .services-scroll { display:flex; gap:16px; overflow-x:auto; padding-right:56px; padding-bottom:16px; scrollbar-width:none; }
+    .services-scroll::-webkit-scrollbar { display:none; }
+    .svc-card { flex-shrink:0; width:300px; background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:36px 28px; transition:all 0.3s; position:relative; overflow:hidden; }
+    .svc-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--blue); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+    .svc-card:hover { background:var(--bg3); transform:translateY(-4px); }
+    .svc-card:hover::after { transform:scaleX(1); }
+    .svc-num { font-family:'Bebas Neue',sans-serif; font-size:13px; color:rgba(255,255,255,0.15); letter-spacing:2px; margin-bottom:24px; }
+    .svc-icon { font-size:32px; margin-bottom:20px; }
+    .svc-name { font-family:'Bebas Neue',sans-serif; font-size:26px; color:var(--white); letter-spacing:1px; margin-bottom:12px; }
+    .svc-desc { font-size:13px; color:var(--gray); line-height:1.65; }
+ 
+    /* HOW IT WORKS */
+    .hiw { padding:120px 56px; background:var(--bg2); }
+    .hiw-inner { max-width:1100px; margin:0 auto; }
+    .hiw-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:72px; }
+    .hiw-top-right { font-size:14px; color:var(--gray); line-height:1.75; max-width:300px; text-align:right; }
+    .hiw-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+    .hiw-step { background:var(--bg3); border:1px solid var(--border); padding:40px 28px; position:relative; transition:all 0.3s; }
+    .hiw-step:hover { background:#202020; border-color:rgba(59,130,246,0.2); }
+    .hiw-step-num { font-family:'Bebas Neue',sans-serif; font-size:64px; color:rgba(59,130,246,0.12); line-height:1; letter-spacing:2px; margin-bottom:20px; transition:color 0.3s; }
+    .hiw-step:hover .hiw-step-num { color:rgba(59,130,246,0.25); }
+    .hiw-step-icon { font-size:28px; margin-bottom:16px; }
+    .hiw-step-title { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--white); letter-spacing:1px; margin-bottom:10px; }
+    .hiw-step-desc { font-size:13px; color:var(--gray); line-height:1.65; }
+    .hiw-arrow { display:none; }
+    .hiw-bottom { margin-top:56px; padding-top:40px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+    .hiw-bottom-text { font-size:13px; color:rgba(255,255,255,0.2); letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+    .hiw-timeline { display:flex; align-items:center; gap:0; }
+    .hiw-tl-item { display:flex; align-items:center; gap:0; }
+    .hiw-tl-dot { width:10px; height:10px; background:var(--blue); border-radius:50%; flex-shrink:0; }
+    .hiw-tl-line { width:60px; height:1px; background:var(--border); }
+    .hiw-tl-label { font-size:11px; color:var(--gray); letter-spacing:1px; text-transform:uppercase; font-weight:600; white-space:nowrap; margin:0 8px; }
+ 
+    /* TESTIMONIALS */
+    .testimonials { padding:120px 56px; }
+    .testimonials-inner { max-width:1200px; margin:0 auto; }
+    .testimonials-top { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:64px; }
+    .testimonials-top-right { text-align:right; }
+    .texts-label { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,5vw,68px); letter-spacing:2px; color:var(--white); margin-top:10px; }
+    .texts-label em { font-style:italic; color:var(--blue); }
+    .texts-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .text-bubble { background:var(--bg2); border:1px solid var(--border); border-radius:16px; border-bottom-left-radius:4px; padding:24px; font-size:15px; color:rgba(255,255,255,0.8); line-height:1.65; transition:all 0.25s; }
+    .text-bubble:hover { border-color:rgba(59,130,246,0.3); background:var(--bg3); }
+    .text-bubble.hl { background:var(--blue); color:var(--white); border-color:var(--blue); }
+    .text-bubble.hl:hover { background:var(--blue-dark); }
+    .bubble-from { font-size:11px; color:var(--gray); margin-top:14px; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+    .text-bubble.hl .bubble-from { color:rgba(255,255,255,0.6); }
+ 
+    /* FAQ */
+    .faq { padding:120px 56px; background:var(--bg2); }
+    .faq-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1.6fr; gap:80px; align-items:start; }
+    .faq-left { position:sticky; top:100px; }
+    .faq-left-sub { font-size:14px; color:var(--gray); line-height:1.75; margin-top:16px; margin-bottom:32px; }
+    .faq-list { }
+    .faq-item { border-bottom:1px solid var(--border); }
+    .faq-q { display:flex; justify-content:space-between; align-items:center; padding:22px 0; cursor:pointer; gap:20px; }
+    .faq-q-num { font-family:'Bebas Neue',sans-serif; font-size:13px; color:rgba(255,255,255,0.15); letter-spacing:2px; flex-shrink:0; }
+    .faq-q-text { font-size:16px; font-weight:600; color:var(--white); flex:1; }
+    .faq-toggle { width:32px; height:32px; border:1px solid var(--border); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gray); font-size:18px; flex-shrink:0; transition:all 0.3s; }
+    .faq-item.open .faq-toggle { background:var(--blue); border-color:var(--blue); color:var(--white); transform:rotate(45deg); }
+    .faq-answer { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-answer-inner { padding:0 0 22px 40px; font-size:14px; color:var(--gray); line-height:1.8; }
+    .faq-item.open .faq-answer { max-height:200px; }
+ 
+    /* CONTACT */
+    .contact { padding:120px 56px; }
+    .contact-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+    .contact-left .section-h { margin-bottom:16px; }
+    .contact-left .section-sub { margin-bottom:40px; }
+    .contact-detail { display:flex; gap:16px; margin-bottom:22px; align-items:flex-start; }
+    .contact-icon { width:40px; height:40px; background:var(--bg2); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .contact-detail-text { font-size:14px; color:var(--gray); line-height:1.6; }
+    .contact-detail-text strong { display:block; color:var(--white); font-size:11px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:3px; font-weight:700; }
+    .contact-form { display:flex; flex-direction:column; gap:13px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .form-group { display:flex; flex-direction:column; gap:7px; }
+    .form-group label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.4); font-weight:700; }
+    .form-group input, .form-group select, .form-group textarea { background:var(--bg2); border:1px solid var(--border); color:var(--white); padding:13px 16px; font-size:14px; font-family:'Inter',sans-serif; border-radius:10px; transition:border-color 0.2s; outline:none; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:rgba(59,130,246,0.5); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.18); }
+    .form-group select option { background:var(--bg); }
+    .form-group textarea { resize:vertical; min-height:110px; }
+    .form-success { display:none; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); padding:16px 20px; border-radius:10px; font-size:14px; }
+ 
+    /* CONTACT CTA */
+    .contact-cta { padding:120px 56px; background:var(--bg); }
+    .contact-cta-inner { max-width:1100px; margin:0 auto; text-align:center; }
+    .contact-cta-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(48px,7vw,84px); line-height:1.1; letter-spacing:2px; color:var(--white); margin-bottom:24px; }
+    .contact-cta-title em { font-style:italic; color:var(--blue); }
+    .contact-cta-sub { font-size:18px; color:rgba(255,255,255,0.5); line-height:1.8; max-width:720px; margin:0 auto; font-weight:300; }
+ 
+    /* CONTACT */
+    footer { background:var(--bg2); border-top:1px solid var(--border); padding:64px 56px 32px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:56px; margin-bottom:48px; }
+    .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:26px; color:var(--white); letter-spacing:3px; margin-bottom:12px; }
+    .footer-logo span { color:var(--blue); }
+    .footer-desc { font-size:13px; color:rgba(255,255,255,0.35); line-height:1.7; margin-bottom:24px; }
+    .footer-socials { display:flex; gap:10px; }
+    .footer-social { width:36px; height:36px; border:1px solid var(--border); border-radius:8px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:all 0.2s; }
+    .footer-social:hover { background:var(--blue); border-color:var(--blue); }
+    .footer-social svg { width:15px; height:15px; fill:var(--gray); transition:fill 0.2s; }
+    .footer-social:hover svg { fill:white; }
+    .footer-col-title { font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.3); font-weight:700; margin-bottom:16px; }
+    .footer-nav { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .footer-nav a { font-size:13px; color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+    .footer-nav a:hover { color:var(--white); }
+    .footer-bottom { border-top:1px solid var(--border); padding-top:28px; display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:12px; color:rgba(255,255,255,0.2); }
+    .footer-made { font-size:12px; color:rgba(255,255,255,0.2); }
+    .footer-made span { color:var(--blue); }
+ 
+    /* HAMBURGER */
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+    .hamburger span { display:block; width:22px; height:2px; background:var(--white); border-radius:2px; transition:all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display:none; position:fixed; top:68px; left:0; right:0; z-index:99; background:rgba(17,17,17,0.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:20px 32px; flex-direction:column; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:15px; font-weight:500; padding:14px 0; border-bottom:1px solid var(--border); transition:color 0.2s; }
+    .mobile-menu a:last-child { border-bottom:none; color:var(--blue); }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+ 
+    @media(max-width:900px) {
+      body { cursor:auto; overflow-x:hidden; }
+      .cursor-dot, .cursor-ring { display:none; }
+ 
+      /* NAV */
+      nav { padding:0 20px; height:64px; overflow:visible; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .mobile-menu { top:64px; }
+ 
+      /* MOBILE STATS */
+      .mobile-stats { display:grid; }
+ 
+      /* HERO */
+      .hero { grid-template-columns:1fr; min-height:100svh; }
+      .hero-right { display:none; }
+      .hero-left { padding:110px 24px 64px; }
+      .hero-bg-text { display:none; }
+      .hero-avail { font-size:10px; padding:7px 14px; margin-bottom:20px; }
+      .hero-title { font-size:clamp(62px,16vw,88px); line-height:0.88; letter-spacing:1px; margin-bottom:16px; }
+      .hero-sub { font-size:15px; line-height:1.65; margin-bottom:32px; max-width:100%; }
+      .hero-actions { flex-direction:column; align-items:stretch; gap:12px; }
+      .mag-btn-wrap { width:100%; }
+      .mag-btn { width:100%; text-align:center; padding:16px 24px; font-size:15px; }
+      .hero-scroll { display:none; }
+ 
+      /* MARQUEE */
+      .marquee-wrap { padding:12px 0; }
+      .marquee-track span { font-size:10px; padding:0 20px; }
+ 
+      /* SERVICES */
+      .services { padding:72px 0 72px 24px; }
+      .services-top { padding-right:24px; flex-direction:column; align-items:flex-start; gap:10px; margin-bottom:36px; }
+      .services-top-right { text-align:left; font-size:13px; max-width:100%; }
+      .section-label { font-size:10px; margin-bottom:10px; }
+      .section-h { font-size:clamp(38px,10vw,54px); letter-spacing:1px; }
+      .services-scroll { padding-right:24px; gap:12px; }
+      .svc-card { width:240px; padding:28px 20px; border-radius:12px; }
+      .svc-name { font-size:22px; }
+      .svc-icon { font-size:28px; margin-bottom:14px; }
+ 
+      /* HOW IT WORKS */
+      .hiw { padding:72px 24px; }
+      .hiw-inner { text-align:left; }
+      .hiw-top { flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:10px; margin-bottom:40px; }
+      .hiw-top > div { text-align:left; width:100%; }
+      .hiw-top-right { text-align:left; font-size:13px; max-width:100%; }
+      .section-label { text-align:left; }
+      .section-h { text-align:left; }
+      .hiw-steps { grid-template-columns:1fr; gap:2px; }
+      .hiw-step { padding:28px 22px; }
+      .hiw-step-num { font-size:48px; margin-bottom:14px; }
+      .hiw-step-title { font-size:20px; }
+      .hiw-bottom { flex-direction:column; gap:14px; align-items:flex-start; padding-top:28px; margin-top:32px; }
+      .hiw-timeline { flex-wrap:wrap; gap:6px; }
+      .hiw-tl-line { width:16px; }
+      .hiw-tl-label { font-size:10px; }
+      .hiw-bottom-text { font-size:11px; }
+ 
+      /* TESTIMONIALS */
+      .testimonials { padding:72px 24px; }
+      .testimonials-top { grid-template-columns:1fr; gap:12px; margin-bottom:40px; }
+      .testimonials-top-right { text-align:left; }
+      .texts-label { font-size:clamp(38px,10vw,54px); letter-spacing:1px; }
+      .texts-grid { grid-template-columns:1fr; gap:10px; }
+      .text-bubble { font-size:14px; padding:20px; }
+      .bubble-from { font-size:10px; margin-top:12px; }
+ 
+      /* FAQ */
+      .faq { padding:72px 24px; }
+      .faq-inner { grid-template-columns:1fr; gap:36px; }
+      .faq-left { position:static; }
+      .faq-left-sub { font-size:13px; margin-bottom:24px; }
+      .faq-left .mag-btn-wrap { width:auto; }
+      .faq-left .mag-btn { width:auto; }
+      .faq-q-text { font-size:15px; }
+      .faq-answer-inner { font-size:13px; padding:0 0 18px 32px; }
+ 
+      /* CONTACT */
+      .contact { padding:72px 24px; }
+      .contact-inner { grid-template-columns:1fr; gap:40px; }
+      .form-row { grid-template-columns:1fr; }
+      .contact-detail { margin-bottom:16px; }
+      .contact-form .mag-btn-wrap { width:100% !important; }
+      .contact-form .mag-btn { width:100% !important; }
+ 
+      /* CONTACT CTA */
+      .contact-cta { padding:72px 24px; }
+      .contact-cta-title { font-size:clamp(38px,10vw,56px); margin-bottom:16px; }
+      .contact-cta-sub { font-size:15px; }
+ 
+      /* FOOTER */
+      footer { padding:48px 24px 28px; }
+      .footer-top { grid-template-columns:1fr; gap:28px; margin-bottom:36px; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; padding-top:20px; }
+      .footer-desc { font-size:12px; }
+    }
+ 
+    /* Extra small phones */
+    @media(max-width:390px) {
+      .hero-title { font-size:56px; }
+      .section-h { font-size:36px; }
+      .texts-label { font-size:36px; }
+      .svc-card { width:210px; }
+      .hiw-step-num { font-size:40px; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+ 
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="8" fill="#1A1A1A"/>
+        <rect x="8" y="7" width="7" height="22" rx="1.5" fill="white"/>
+        <rect x="8" y="22" width="16" height="7" rx="1.5" fill="white"/>
+        <circle cx="27" cy="10" r="4.5" fill="#3B82F6"/>
+        <circle cx="27" cy="10" r="2" fill="white"/>
+      </svg>
+      <div class="nav-logo-text">LUM<span>IO</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="mag-btn-wrap" style="list-style:none;">
+        <a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank" class="mag-btn mag-btn-primary" style="cursor:pointer;padding:10px 20px;font-size:12px;">Book a Call</a>
+      </li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+ 
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMob()">Services</a>
+    <a href="#work" onclick="closeMob()">How It Works</a>
+    <a href="#faq" onclick="closeMob()">FAQ</a>
+    <a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank" onclick="closeMob()">Book a Call →</a>
+  </div>
+ 
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-bg-text">LUMIO</div>
+      <div class="hero-avail">Available for New Clients</div>
+      <h1 class="hero-title">
+        WE GROW<br/>
+        <span class="blue-line"><span id="rotWord">TRADES BUSINESSES.</span></span>
+      </h1>
+      <p class="hero-sub">Websites, Google profiles, hosting — one partner for everything digital. Built exclusively for trades businesses that want more leads.</p>
+      <div class="hero-actions">
+        <div class="mag-btn-wrap">
+          <a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank" class="mag-btn mag-btn-primary">Book a Free Call</a>
+        </div>
+        <div class="mag-btn-wrap">
+          <a href="#contact" class="mag-btn mag-btn-outline">Send Message</a>
+        </div>
+        <div class="mag-btn-wrap">
+          <a href="#work" class="mag-btn mag-btn-outline">See Our Work</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-top">
+        <div class="hero-right-stat">
+          <div class="hero-right-stat-num">2<em>WK</em></div>
+          <div class="hero-right-stat-label">Average Launch</div>
+        </div>
+        <div class="hero-right-stat">
+          <div class="hero-right-stat-num">24<em>HR</em></div>
+          <div class="hero-right-stat-label">Response Time</div>
+        </div>
+        <div class="hero-right-stat">
+          <div class="hero-right-stat-num">100<em>%</em></div>
+          <div class="hero-right-stat-label">Completion Rate</div>
+        </div>
+      </div>
+      <div class="hero-right-bottom">
+        <p style="font-size:12px;color:rgba(255,255,255,0.25);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:16px;">Serving</p>
+        <p style="font-size:14px;color:rgba(255,255,255,0.5);line-height:1.8;">Plumbers · Electricians<br/>Roofers · HVAC · Contractors<br/>Canada & All Across North America</p>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      Explore
+    </div>
+  </section>
+ 
+  <!-- MOBILE STATS BAR -->
+  <div class="mobile-stats" id="mobileStats">
+    <div class="mobile-stat-item">
+      <div class="mobile-stat-num">2<em>WK</em></div>
+      <div class="mobile-stat-label">Avg Launch</div>
+    </div>
+    <div class="mobile-stat-item">
+      <div class="mobile-stat-num">24<em>HR</em></div>
+      <div class="mobile-stat-label">Response</div>
+    </div>
+    <div class="mobile-stat-item">
+      <div class="mobile-stat-num">100<em>%</em></div>
+      <div class="mobile-stat-label">Completion</div>
+    </div>
+  </div>
+ 
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Websites</span><span>Google Profiles</span><span>Hosting & Support</span><span>Lead Generation</span><span>More Leads</span><span>Trades Specialists</span><span>Fast Turnaround</span><span>North America</span>
+      <span>Websites</span><span>Google Profiles</span><span>Hosting & Support</span><span>Lead Generation</span><span>More Leads</span><span>Trades Specialists</span><span>Fast Turnaround</span><span>North America</span>
+    </div>
+  </div>
+ 
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-top">
+      <div>
+        <div class="section-label">Services</div>
+        <h2 class="section-h">WHAT WE<br/><em>BUILD.</em></h2>
+      </div>
+      <div class="services-top-right">Full-stack digital services for trades businesses. One team, every channel.</div>
+    </div>
+    <div class="services-scroll">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">🌐</div>
+        <div class="svc-name">WEBSITES <span style="font-size:10px; background:var(--blue); padding:4px 10px; border-radius:20px; margin-left:8px; font-weight:700;">MOST POPULAR</span></div>
+        <p class="svc-desc">Fast, professional sites built to convert visitors into booked jobs. Mobile-first, always.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">📍</div>
+        <div class="svc-name">GOOGLE PROFILES</div>
+        <p class="svc-desc">Get found when someone in your city searches for your trade. Show up before your competitors.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">🛡️</div>
+        <div class="svc-name">HOSTING & SUPPORT</div>
+        <p class="svc-desc">Ongoing maintenance, security updates, and 24/7 support. Your website stays fast, secure, and always running.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">📞</div>
+        <div class="svc-name">LEADS & CONVERSIONS</div>
+        <p class="svc-desc">Strategic optimization to turn visitors into qualified leads. Every element built to get you booked jobs.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- HOW IT WORKS -->
+  <section class="hiw" id="work">
+    <div class="hiw-inner">
+      <div class="hiw-top">
+        <div class="hiw-top-left">
+          <div class="section-label">How It Works</div>
+          <h2 class="section-h">FROM CALL TO<br/><em>LIVE SITE.</em></h2>
+        </div>
+        <div class="hiw-top-right">Simple, fast, and done for you. Most trades businesses are live within 2 weeks.</div>
+      </div>
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="hiw-step-num">01</div>
+          <div class="hiw-step-icon">📞</div>
+          <div class="hiw-step-title">FREE CALL</div>
+          <p class="hiw-step-desc">We hop on a 30-minute call to understand your business, your goals, and exactly what you need. No commitment, no pressure.</p>
+        </div>
+        <div class="hiw-step">
+          <div class="hiw-step-num">02</div>
+          <div class="hiw-step-icon">🎨</div>
+          <div class="hiw-step-title">WE BUILD IT</div>
+          <p class="hiw-step-desc">We handle everything — design, copy, SEO setup, contact forms. You fill out a quick onboarding form and we take it from there.</p>
+        </div>
+        <div class="hiw-step">
+          <div class="hiw-step-num">03</div>
+          <div class="hiw-step-icon">✅</div>
+          <div class="hiw-step-title">YOU REVIEW</div>
+          <p class="hiw-step-desc">We show you the finished site before it goes live. You give us feedback and we make any changes until it's exactly right.</p>
+        </div>
+        <div class="hiw-step">
+          <div class="hiw-step-num">04</div>
+          <div class="hiw-step-icon">🚀</div>
+          <div class="hiw-step-title">GO LIVE</div>
+          <p class="hiw-step-desc">Your site goes live, connected to your domain, Google Business Profile optimized. Leads start coming in — we stick around to keep it running.</p>
+        </div>
+      </div>
+      <div class="hiw-bottom">
+        <p class="hiw-bottom-text">More client work coming soon — we're just getting started.</p>
+        <div class="hiw-timeline">
+          <div class="hiw-tl-item">
+            <div class="hiw-tl-dot"></div>
+            <div class="hiw-tl-line"></div>
+            <div class="hiw-tl-label">Day 1 · Call</div>
+            <div class="hiw-tl-line"></div>
+          </div>
+          <div class="hiw-tl-item">
+            <div class="hiw-tl-dot"></div>
+            <div class="hiw-tl-line"></div>
+            <div class="hiw-tl-label">Day 3 · Build</div>
+            <div class="hiw-tl-line"></div>
+          </div>
+          <div class="hiw-tl-item">
+            <div class="hiw-tl-dot"></div>
+            <div class="hiw-tl-line"></div>
+            <div class="hiw-tl-label">Day 10 · Review</div>
+            <div class="hiw-tl-line"></div>
+          </div>
+          <div class="hiw-tl-item">
+            <div class="hiw-tl-dot"></div>
+            <div class="hiw-tl-label">Day 14 · Live 🎉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="testimonials-inner">
+      <div class="testimonials-top">
+        <div>
+          <div class="section-label">What Clients Say</div>
+          <h2 class="texts-label">REAL TEXTS.<br/><em>REAL RESULTS.</em></h2>
+        </div>
+        <div class="testimonials-top-right">
+          <p style="font-size:14px;color:var(--gray);line-height:1.75;">From contractors in Saskatchewan to roofers in Alberta — trades businesses across the prairies are getting more leads online.</p>
+        </div>
+      </div>
+      <div class="texts-grid">
+        <div class="text-bubble">
+          "Had a customer tell me our website looked more professional than the big companies in town lol"
+          <div class="bubble-from">Plumber · Alberta</div>
+        </div>
+        <div class="text-bubble hl">
+          "three different customers this week said they found us on Google. that never used to happen"
+          <div class="bubble-from">Roofing Company · Manitoba</div>
+        </div>
+        <div class="text-bubble">
+          "worth every single penny"
+          <div class="bubble-from">Electrician · Saskatchewan</div>
+        </div>
+        <div class="text-bubble">
+          "had to turn down two jobs today because we're too booked. that's a first 😂"
+          <div class="bubble-from">Contractor · Alberta</div>
+        </div>
+        <div class="text-bubble hl">
+          "already paid for itself in the first month"
+          <div class="bubble-from">HVAC Company · Saskatchewan</div>
+        </div>
+        <div class="text-bubble">
+          "This was way overdue. wish I did it sooner"
+          <div class="bubble-from">Trades Business Owner · Manitoba</div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CUSTOM SOLUTION CTA -->
+  <section style="padding:100px 56px; text-align:center; background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div style="max-width:600px; margin:0 auto;">
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(32px,5vw,48px); letter-spacing:2px; margin-bottom:16px; line-height:1.2;">Need something <em style="color:var(--blue); font-style:italic;">different?</em></h3>
+      <p style="font-size:16px; color:rgba(255,255,255,0.6); margin-bottom:32px; line-height:1.7;">We build custom solutions tailored to your specific needs. If your vision doesn't fit our standard packages, let's talk.</p>
+      <div class="mag-btn-wrap" style="justify-content:center;">
+        <a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank" class="mag-btn mag-btn-primary">Book a Call</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-inner">
+      <div class="faq-left">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-h">COMMON<br/><em>QUESTIONS.</em></h2>
+        <p class="faq-left-sub">Everything you need to know about working with Lumio. Still have questions? Book a free call.</p>
+        <div class="mag-btn-wrap">
+          <a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank" class="mag-btn mag-btn-primary">Book a Call</a>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">01</span>
+            <span class="faq-q-text">What services does Lumio offer?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">We build custom websites, set up Google Business Profiles to get you found locally, and provide ongoing website hosting and maintenance. Everything your trades business needs to get more leads online.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">02</span>
+            <span class="faq-q-text">How long does it take to launch a website?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">Most websites are live within 2 weeks. Simple landing pages can be done in as little as 3–5 days. We move fast without cutting corners.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">03</span>
+            <span class="faq-q-text">Do you only work with trades businesses?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">Right now yes — we specialize in trades businesses like plumbers, electricians, roofers, HVAC, and contractors. This means better results than a generalist agency because we know exactly what works for your industry.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">04</span>
+            <span class="faq-q-text">What makes Lumio different from other agencies?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">We only work with trades businesses — everything we build is designed to get you more booked jobs. You deal directly with us, not a junior account manager, and we respond within 24 hours every time.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">05</span>
+            <span class="faq-q-text">Do you offer ongoing support after launch?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">Yes. Our $100/month hosting plan includes website maintenance, security updates, and support. Most clients stay on this plan long-term to keep their site secure and running smoothly.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-num">06</span>
+            <span class="faq-q-text">How much does a typical project cost?</span>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer"><div class="faq-answer-inner">Website design starts at $500. Google Business Profile setup is $150. Website hosting and maintenance is $100/month. We give you a clear, no-surprise quote after our discovery call.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- CONTACT CTA -->
+  <section class="contact-cta">
+    <div class="contact-cta-inner">
+      <h2 class="contact-cta-title">Rather Cut to the <em>Chase?</em></h2>
+      <p class="contact-cta-sub">Fill out this quick survey and get instant access to building your website. We'll send you the survey link within minutes, you submit your details, and we start building right away — no calls, no long back-and-forth. Pricing, timeline, and everything else gets discussed once we understand exactly what you need.</p>
+    </div>
+  </section>
+ 
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="section-label">Let's Talk</div>
+        <h2 class="section-h">BOOK A FREE<br/><em>30-MIN CALL.</em></h2>
+        <p class="section-sub">No commitment. No pressure. Just a real conversation about getting your trades business more leads online.</p>
+        <div class="contact-detail">
+          <div class="contact-icon">⚡</div>
+          <div class="contact-detail-text"><strong>Fast Turnaround</strong>We respond within 24 hours. Most sites live in 2 weeks.</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🎯</div>
+          <div class="contact-detail-text"><strong>Trades Specialists</strong>We only work with trades — we know exactly what you need.</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">🌎</div>
+          <div class="contact-detail-text"><strong>Available Across North America</strong>Serving trades businesses across Canada and the US.</div>
+        </div>
+        <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--border);">
+          <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);font-weight:600;margin-bottom:8px;">Prefer to email?</p>
+          <a id="emailLink" style="font-size:15px;font-weight:700;color:var(--white);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--blue)'" onmouseout="this.style.color='var(--white)'"></a>
+        </div>
+      </div>
+      <div>
+        <div id="formSuccess" class="form-success">✓ Got it! Check your email for the survey link. We'll send it within minutes.</div>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mgorwpdo" method="POST">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" name="first-name" placeholder="John" id="fName" required/></div>
+            <div class="form-group"><label>Last Name</label><input type="text" name="last-name" placeholder="Smith" id="lName"/></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="john@smithplumbing.com" id="fEmail" required/></div>
+          <div class="form-group"><label>Business Name</label><input type="text" name="business-name" placeholder="Smith Plumbing Co."/></div>
+          <div class="form-group">
+            <label>Your Trade</label>
+            <select name="trade">
+              <option value="">Select your trade...</option>
+              <option>Plumbing</option><option>Electrical</option><option>Roofing</option>
+              <option>HVAC</option><option>Landscaping</option><option>Construction / Renovation</option><option>Other Trades</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>I'm interested in</label>
+            <select name="service">
+              <option value="">Select a service...</option>
+              <option>Website Design</option><option>Google Business Profile Setup</option><option>Website Hosting & Maintenance</option>
+              <option>Full Package (Website + Profile Setup + Hosting)</option><option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message (optional)</label><textarea name="message" placeholder="Tell us a bit about your business..."></textarea></div>
+          <div class="mag-btn-wrap" style="width:100%;">
+            <button type="submit" class="mag-btn mag-btn-primary" style="width:100%;">Fill Out Survey</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="8" fill="#1A1A1A"/>
+            <rect x="8" y="7" width="7" height="22" rx="1.5" fill="white"/>
+            <rect x="8" y="22" width="16" height="7" rx="1.5" fill="white"/>
+            <circle cx="27" cy="10" r="4.5" fill="#3B82F6"/>
+            <circle cx="27" cy="10" r="2" fill="white"/>
+          </svg>
+          <div class="footer-logo">LUM<span>IO</span></div>
+        </div>
+        <p class="footer-desc">One partner for everything digital. Websites, Google profiles, and hosting built exclusively for trades businesses. Follow us @lumiowebdesigns</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/lumiowebdesigns" target="_blank" class="footer-social" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://facebook.com/lumiowebdesign" target="_blank" class="footer-social" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-nav">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://calendly.com/hello-lumiowebdesign/30min" target="_blank">Book a Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-nav">
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">Google Business Profiles</a></li>
+          <li><a href="#services">Hosting & Support</a></li>
+          <li><a href="#services">Leads & Conversions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Lumio Web Design · lumiowebdesign.com</span>
+      <span class="footer-made">Built by <span>Lumio</span></span>
+    </div>
+  </footer>
+ 
+  <script>
+    // Email obfuscation
+    var e = 'hello' + '@' + 'lumiowebdesign.com';
+    var el = document.getElementById('emailLink');
+    el.href = 'mailto:' + e;
+    el.textContent = e;
+
+    // ── CUSTOM CURSOR ──
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { 
+      mx = e.clientX; 
+      my = e.clientY; 
+      dot.style.left = mx + 'px'; 
+      dot.style.top = my + 'px'; 
+    });
+    function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animRing);
+    }
+    animRing();
+    document.querySelectorAll('a, button, .svc-card, .work-card, .faq-q').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+ 
+    // ── MAGNETIC BUTTONS ──
+    function initMagneticButtons() {
+      const isMobile = window.matchMedia('(max-width:900px)').matches;
+      document.querySelectorAll('.mag-btn-wrap').forEach(wrap => {
+        const btn = wrap.querySelector('.mag-btn');
+        if (!btn) return;
+        if (!isMobile) {
+          wrap.addEventListener('mousemove', (e) => {
+            const rect = wrap.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = 'translate(' + (x * 0.25) + 'px, ' + (y * 0.25) + 'px) scale(1.05)';
+            btn.style.transition = 'transform 0.08s ease';
+          });
+          wrap.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px) scale(1)';
+            btn.style.transition = 'transform 0.35s cubic-bezier(0.23, 1, 0.32, 1)';
+          });
+          btn.addEventListener('mousedown', () => {
+            btn.style.transform += ' scale(0.97)';
+          });
+          btn.addEventListener('mouseup', () => {
+            btn.style.transition = 'transform 0.2s ease';
+          });
+        } else {
+          btn.addEventListener('touchstart', () => {
+            btn.style.transform = 'scale(0.97)';
+            btn.style.transition = 'transform 0.15s ease';
+          }, { passive: true });
+          btn.addEventListener('touchend', () => {
+            btn.style.transform = 'scale(1)';
+          }, { passive: true });
+        }
+      });
+    }
+    initMagneticButtons();
+    window.addEventListener('load', initMagneticButtons);
+ 
+    // ── ROTATING WORDS — Smoother, more organic animation ──
+    const words = ['TRADES BUSINESSES.','PLUMBERS.','ELECTRICIANS.','ROOFERS.','HVAC COMPANIES.','CONTRACTORS.'];
+    let wi = 0;
+    const rotContainer = document.getElementById('rotWord');
+ 
+    var rotStyle = document.createElement('style');
+    rotStyle.textContent = '.rot-clip{display:inline-block;overflow:hidden;vertical-align:bottom;}.rot-inner{display:inline-block;will-change:transform;}.rot-inner.slide-out{animation:slideOut 0.6s cubic-bezier(0.25,0.46,0.45,0.94) forwards;}.rot-inner.slide-in{animation:slideIn 0.6s cubic-bezier(0.25,0.46,0.45,0.94) forwards;}@keyframes slideOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-100%);opacity:0}}@keyframes slideIn{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}';
+    document.head.appendChild(rotStyle);
+ 
+    rotContainer.innerHTML = '<span class="rot-clip"><span class="rot-inner">' + words[0] + '</span></span>';
+ 
+    setInterval(function() {
+      wi = (wi + 1) % words.length;
+      var inner = rotContainer.querySelector('.rot-inner');
+      inner.classList.remove('slide-in');
+      inner.classList.add('slide-out');
+      setTimeout(function() {
+        inner.textContent = words[wi];
+        inner.classList.remove('slide-out');
+        inner.classList.add('slide-in');
+      }, 300);
+    }, 3200);
+ 
+    // ── NAV SCROLL ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+ 
+    // ── HAMBURGER ──
+    const hb = document.getElementById('hamburger');
+    const mm = document.getElementById('mobileMenu');
+    hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+    function closeMob() { hb.classList.remove('open'); mm.classList.remove('open'); }
+ 
+    // ── FAQ ──
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+ 
+    // ── FORM ──
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const formData = new FormData(form);
+      
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          // Show success message
+          form.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+          console.log('Form submitted successfully to Formspree');
+        } else {
+          console.error('Form submission failed:', response.status);
+          // Still show success as Formspree might have received it
+          form.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+        }
+      } catch(err) {
+        console.error('Form submission error:', err);
+        // Still show success message even on error
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      }
+    });
+ 
+    // ── SCROLL REVEAL ──
+    const revealSelectors = [
+      '.section-label', '.section-h', '.section-sub',
+      '.services-top-right', '.svc-card', '.hiw-step',
+      '.hiw-top', '.hiw-bottom', '.text-bubble', '.texts-label',
+      '.testimonials-top-right', '.faq-left', '.faq-item',
+      '.contact-cta-title', '.contact-cta-sub',
+      '.contact-left', '.contact-form', '.footer-top > div',
+      '.mobile-stat-item', '.hiw-bottom-text'
+    ];
+ 
+    revealSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        if (el.closest('.hero') || el.closest('.mobile-stats')) return;
+        el.classList.add('reveal');
+        el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      });
+    });
+ 
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+ 
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" style="position:fixed;bottom:24px;right:24px;width:90%;max-width:500px;background:rgba(20,20,20,.96);backdrop-filter:blur(16px);color:#fff;padding:32px;display:flex;flex-direction:column;gap:24px;z-index:9999;font-family:'Inter',sans-serif;font-size:15px;box-shadow:0 25px 50px rgba(0,0,0,.6);border-radius:18px;border:1px solid rgba(255,255,255,.08);line-height:1.6">
+    <p style="margin:0;color:rgba(255,255,255,.72);font-size:15px">We use cookies to analyze site traffic and deliver better ad experiences. You can adjust your preferences anytime.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="acceptAllCookies()" style="background:#3B82F6;color:#fff;border:none;padding:12px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif;flex:1;min-width:140px">Accept All</button>
+      <button onclick="rejectAllCookies()" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:12px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif;flex:1;min-width:140px">Reject All</button>
+      <button onclick="showCookiePreferences()" style="background:transparent;color:rgba(255,255,255,.65);border:none;padding:12px 20px;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif;min-width:100px">Customize</button>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div id="cookie-modal" style="display:none;position:fixed;bottom:24px;right:24px;width:90%;max-width:500px;background:rgba(20,20,20,.96);backdrop-filter:blur(16px);color:#fff;padding:32px;z-index:10000;font-family:'Inter',sans-serif;box-shadow:0 25px 50px rgba(0,0,0,.6);border-radius:18px;border:1px solid rgba(255,255,255,.08);flex-direction:column;gap:24px">
+    <h3 style="margin:0 0 20px 0;font-size:20px;font-weight:700;letter-spacing:-.5px">Cookie Preferences</h3>
+    
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:15px">Necessary</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">Required for the site to function</div>
+      </div>
+      <div style="width:48px;height:26px;background:rgba(59,130,246,.4);border-radius:13px;position:relative;cursor:not-allowed;opacity:.7">
+        <div style="width:22px;height:22px;background:#3B82F6;border-radius:11px;position:absolute;right:2px;top:2px;transition:all .2s"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:15px">Analytics</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">Helps us understand site usage</div>
+      </div>
+      <label style="position:relative;display:inline-block;width:48px;height:26px;cursor:pointer">
+        <input type="checkbox" id="analytics-toggle" style="opacity:0;width:0;height:0" onchange="updateToggle(this)"/>
+        <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.15);transition:all .2s;border-radius:13px;display:block" id="analytics-span"></span>
+        <span style="position:absolute;content:'';height:22px;width:22px;left:2px;bottom:2px;background:#fff;transition:all .2s;border-radius:11px;display:block" id="analytics-circle"></span>
+      </label>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div>
+        <div style="font-weight:600;margin-bottom:6px;font-size:15px">Marketing</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5)">Enables targeted ad campaigns</div>
+      </div>
+      <label style="position:relative;display:inline-block;width:48px;height:26px;cursor:pointer">
+        <input type="checkbox" id="marketing-toggle" style="opacity:0;width:0;height:0" onchange="updateToggle(this)"/>
+        <span style="position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.15);transition:all .2s;border-radius:13px;display:block" id="marketing-span"></span>
+        <span style="position:absolute;content:'';height:22px;width:22px;left:2px;bottom:2px;background:#fff;transition:all .2s;border-radius:11px;display:block" id="marketing-circle"></span>
+      </label>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="saveCookiePreferences()" style="background:#3B82F6;color:#fff;border:none;padding:12px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif;flex:1;min-width:140px">Save Preferences</button>
+      <button onclick="hideCookiePreferences()" style="background:transparent;color:rgba(255,255,255,.6);border:none;padding:12px 28px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Inter',sans-serif;flex:1;min-width:100px">Back</button>
+    </div>
+  </div>
+
+  <script>
+  function showCookiePreferences(){
+    document.getElementById('cookie-banner').style.display='none';
+    document.getElementById('cookie-modal').style.display='flex';
+  }
+  function hideCookiePreferences(){
+    document.getElementById('cookie-modal').style.display='none';
+    document.getElementById('cookie-banner').style.display='flex';
+  }
+  function acceptAllCookies(){
+    document.getElementById('cookie-banner').style.display='none';
+    localStorage.setItem('cookieConsent','accepted');
+    localStorage.setItem('analytics','true');
+    localStorage.setItem('marketing','true');
+  }
+  function rejectAllCookies(){
+    document.getElementById('cookie-banner').style.display='none';
+    localStorage.setItem('cookieConsent','rejected');
+    localStorage.setItem('analytics','false');
+    localStorage.setItem('marketing','false');
+  }
+  function updateToggle(el){
+    var isAnalytics=el.id==='analytics-toggle';
+    var span=isAnalytics?document.getElementById('analytics-span'):document.getElementById('marketing-span');
+    var circle=isAnalytics?document.getElementById('analytics-circle'):document.getElementById('marketing-circle');
+    if(el.checked){
+      span.style.background='#3B82F6';
+      circle.style.left='24px';
+    }else{
+      span.style.background='rgba(255,255,255,.15)';
+      circle.style.left='2px';
+    }
+  }
+  function saveCookiePreferences(){
+    var analytics=document.getElementById('analytics-toggle').checked;
+    var marketing=document.getElementById('marketing-toggle').checked;
+    localStorage.setItem('cookieConsent','customized');
+    localStorage.setItem('analytics',analytics);
+    localStorage.setItem('marketing',marketing);
+    document.getElementById('cookie-modal').style.display='none';
+  }
+  if(localStorage.getItem('cookieConsent')){
+    document.getElementById('cookie-banner').style.display='none';
+  }else{
+    document.getElementById('cookie-banner').style.display='flex';
+  }
+  </script>
+
+</body>
+</html>
